@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { FamilyButton, FamilyCard, FamilyDialog } from './components'
+import { FamilyButton, FamilyCard, FamilyDialog } from './index'
 import { FamilyProvider } from './theme'
 
 const renderUI = (element: React.ReactNode) => render(<FamilyProvider env="test">{element}</FamilyProvider>)

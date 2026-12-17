@@ -5,20 +5,31 @@
   "type": "module",
   "description": "Tema e componenti React condivisi ispirati a Turni Circolo NOI",
   "license": "UNLICENSED",
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "peerDependencies": {
     "@mantine/core": "^9.9.1",
+    "@mantine/dates": "^9.9.1",
     "@mantine/hooks": "^9.9.1",
+    "dayjs": "^1.11.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
-  "dependencies": { "@fontsource-variable/outfit": "^5.3.1" },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^5.3.1"
+  },
   "devDependencies": {
     "@mantine/core": "^9.9.1",
+    "@mantine/dates": "^9.9.1",
     "@mantine/hooks": "^9.9.1",
     "@storybook/addon-a11y": "^11.0.7",
     "@storybook/react-vite": "^11.0.7",
@@ -29,6 +40,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.0.0",
+    "dayjs": "^1.11.0",
     "jsdom": "^27.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -37,7 +49,9 @@
     "vite": "^8.0.0",
     "vitest": "^4.0.0"
   },
-  "engines": { "node": ">=22.14.0" },
+  "engines": {
+    "node": ">=22.14.0"
+  },
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
     "check": "tsc --noEmit",

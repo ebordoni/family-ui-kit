@@ -1,16 +1,5 @@
-import { Button, Modal, Paper, type ButtonProps, type ModalProps, type PaperProps } from '@mantine/core'
+import { Modal, type ModalProps } from '@mantine/core'
 import { useMediaQuery } from '@mantine/hooks'
-import type { ComponentPropsWithoutRef } from 'react'
-
-export type FamilyButtonProps = ButtonProps & ComponentPropsWithoutRef<'button'>
-export function FamilyButton({ className, ...props }: FamilyButtonProps) {
-  return <Button {...props} className={['family-button', className].filter(Boolean).join(' ')} />
-}
-
-export type FamilyCardProps = PaperProps & ComponentPropsWithoutRef<'div'>
-export function FamilyCard({ className, ...props }: FamilyCardProps) {
-  return <Paper {...props} className={['family-card', className].filter(Boolean).join(' ')} />
-}
 
 export type FamilyDialogProps = ModalProps & { closeLabel: string }
 export function FamilyDialog({ closeLabel, fullScreen, classNames, closeButtonProps, ...props }: FamilyDialogProps) {

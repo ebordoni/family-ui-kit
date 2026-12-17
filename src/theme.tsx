@@ -1,4 +1,4 @@
-import { createTheme, MantineProvider, type CSSVariablesResolver, type MantineProviderProps } from '@mantine/core'
+import { createTheme, MantineProvider, Menu, Tabs, type CSSVariablesResolver, type MantineProviderProps } from '@mantine/core'
 
 export const familyTheme = createTheme({
   primaryColor: 'brand', primaryShade: 6, black: '#17110b', defaultRadius: 'md',
@@ -11,6 +11,8 @@ export const familyTheme = createTheme({
   components: {
     Button: { defaultProps: { size: 'md', autoContrast: true } },
     Modal: { defaultProps: { closeButtonProps: { 'aria-label': 'Chiudi finestra' } } },
+    Menu: Menu.extend({ classNames: { dropdown: 'family-menu-dropdown', item: 'family-menu-item' } }),
+    Tabs: Tabs.extend({ classNames: { tab: 'family-tab' } }),
   },
 })
 
