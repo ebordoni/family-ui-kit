@@ -54,7 +54,7 @@ Ogni componente React è in un file dedicato in `src/components/` ed è esportat
 | Azioni e contenitori | `FamilyButton`, `FamilyActionIcon`, `FamilyCard`, `FamilyDialog`, `FamilyHeader` |
 | Stato e feedback | `FamilyStatusBadge`, `FamilyInitials`, `FamilyEmptyState`, `FamilyState`, `FamilyAlert`, `FamilyProgress` |
 | Navigazione | `FamilyMenu`, `FamilyTabs`, `FamilyBottomNavigation`, `FamilyPagination`, `FamilyMonthNav`, `FamilyMonthCalendar` |
-| Selezione e dati | `FamilyDateTile`, `FamilyFilterTile`, `FamilyFilterChip`, `FamilyOption`, `FamilyTextInput`, `FamilyPasswordInput`, `FamilyTextarea`, `FamilyNumberInput`, `FamilySelect`, `FamilyMultiSelect`, `FamilyFileInput`, `FamilyDatePickerInput`, `FamilyMonthPickerInput`, `FamilyCheckbox`, `FamilySwitch` |
+| Selezione e dati | `FamilyDateTile`, `FamilyFilterTile`, `FamilyFilterChip`, `FamilyOption`, `FamilyTextInput`, `FamilyPasswordInput`, `FamilyTextarea`, `FamilyNumberInput`, `FamilySelect`, `FamilyMultiSelect`, `FamilyFileInput`, `FamilyDatePickerInput`, `FamilyMonthPickerInput`, `FamilyTimePicker`, `FamilyCheckbox`, `FamilySwitch` |
 | Tema | `FamilyThemeControl`, `FamilyThemeSwitch` |
 
 `FamilyMenu` e `FamilyTabs` mantengono le API composte di Mantine, con gli stili applicati dal provider. `FamilyActionIcon` richiede un nome accessibile (`aria-label`). I messaggi di `FamilyState`, le etichette dei controlli tema, le icone e i testi delle intestazioni sono forniti dall'app.

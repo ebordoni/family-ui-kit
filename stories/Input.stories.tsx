@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { FamilyCheckbox, FamilyDatePickerInput, FamilyFileInput, FamilyFilterChip, FamilyFilterTile, FamilyMonthPickerInput, FamilyMultiSelect, FamilyNumberInput, FamilyPasswordInput, FamilySelect, FamilySwitch, FamilyTextInput, FamilyTextarea } from '../src'
+import { FamilyCheckbox, FamilyDatePickerInput, FamilyFileInput, FamilyFilterChip, FamilyFilterTile, FamilyMonthPickerInput, FamilyMultiSelect, FamilyNumberInput, FamilyPasswordInput, FamilySelect, FamilySwitch, FamilyTextInput, FamilyTextarea, FamilyTimePicker } from '../src'
 
 const meta = { title: 'Family UI/Input' } satisfies Meta
 export default meta
@@ -34,7 +34,7 @@ export const FileInput: Story = { render: () => (
 ) }
 
 export const DatePickerInput: Story = { render: () => (
-  <FamilyDatePickerInput label="Data" />
+  <FamilyDatePickerInput label="Data" required defaultValue="2026-12-17" valueFormat="DD/MM/YYYY" />
 ) }
 
 export const MonthPickerInput: Story = { render: () => (
@@ -55,4 +55,11 @@ export const FilterChip: Story = { render: () => (
 
 export const FilterTile: Story = { render: () => (
   <FamilyFilterTile value={3} selected={false}>Da fare</FamilyFilterTile>
+) }
+
+export const TimePicker: Story = { render: () => (
+  <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10, maxWidth: 480 }}>
+    <FamilyTimePicker label="Inizio" required defaultValue="09:00" />
+    <FamilyTimePicker label="Fine" required defaultValue="12:00" />
+  </div>
 ) }
