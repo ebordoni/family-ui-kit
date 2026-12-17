@@ -128,3 +128,6 @@
 .family-bottom-navigation-item[aria-current='page'] .family-bottom-navigation-label { display: inline; }
 @media (max-width: 360px) { .family-bottom-navigation-item[aria-current='page'] .family-bottom-navigation-label { display: none; } }
 @media (max-width: 720px) { .family-header-inner { min-height: 68px; } }
+.family-alert .mantine-Alert-body { min-width: 0; }
+.family-alert .mantine-Alert-message { overflow: visible; overflow-wrap: anywhere; }
+.family-alert .family-button { max-width: 100%; }
