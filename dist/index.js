@@ -87,10 +87,11 @@ function oe(e) {
 	});
 }
 // src/components/FamilyButton.tsx
-function N({ className: e, ...t }) {
-	return /* @__PURE__ */ T(r, {
-		...t,
-		className: ["family-button", e].filter(Boolean).join(" ")
+function N(e) {
+	let t = ["family-button", e.className].filter(Boolean).join(" ");
+	return e.component, /* @__PURE__ */ T(r, {
+		...e,
+		className: t
 	});
 }
 // src/components/FamilyCard.tsx
