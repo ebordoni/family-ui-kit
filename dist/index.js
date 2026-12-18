@@ -138,14 +138,14 @@ function F({ tone: e = "neutral", className: t, ...r }) {
 	});
 }
 // src/components/FamilyInitials.tsx
-function I({ name: e, large: t, className: n, ...r }) {
-	let i = e.trim().split(/\s+/u).slice(0, 2).map((e) => Array.from(e)[0] ?? "").join("").toLocaleUpperCase();
+function I({ name: e, large: t, locale: n, className: r, ...i }) {
+	let a = e.trim().split(/\s+/u).slice(0, 2).map((e) => Array.from(e)[0] ?? "").join("").toLocaleUpperCase(n);
 	return /* @__PURE__ */ T("span", {
-		...r,
+		...i,
 		"aria-hidden": "true",
 		"data-large": t || void 0,
-		className: ["family-initials", n].filter(Boolean).join(" "),
-		children: i
+		className: ["family-initials", r].filter(Boolean).join(" "),
+		children: a
 	});
 }
 // src/components/FamilyEmptyState.tsx
