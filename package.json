@@ -54,7 +54,6 @@
     "node": ">=22.14.0"
   },
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
     "check": "tsc --noEmit",
     "test": "vitest run",
     "storybook": "storybook dev -p 6006 --no-open",
