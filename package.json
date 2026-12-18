@@ -54,6 +54,7 @@
     "node": ">=22.14.0"
   },
   "scripts": {
+    "prepare": "npm run build",
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
     "check": "tsc --noEmit",
     "test": "vitest run",

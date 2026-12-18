@@ -13,6 +13,7 @@
   --family-enrolled: #5fdcc6;
   --family-complete: #cdb4fa;
   --family-on-color: #17110b;
+  --family-danger: #a12b2b;
   --family-card-radius: 18px;
   --family-button-radius: 14px;
   --family-border: 2px solid var(--family-frame);
@@ -28,6 +29,7 @@
   --family-muted: var(--mantine-color-dark-1);
   --family-accent-text: #ffc48a;
   --family-neutral: var(--mantine-color-dark-7);
+  --family-danger: #ff9a8b;
 }
 .family-button {
   border: var(--family-border);
