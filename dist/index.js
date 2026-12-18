@@ -254,11 +254,15 @@ function H({ title: e, subtitle: t, logo: n, href: r = "/", actions: i, below: a
 	});
 }
 // src/components/FamilyDateTile.tsx
-function U({ day: e, label: t, className: n, ...r }) {
+function U({ day: e, label: t, weekday: n, className: r, ...i }) {
 	return /* @__PURE__ */ E("div", {
-		...r,
-		className: ["family-date-tile", n].filter(Boolean).join(" "),
-		children: [/* @__PURE__ */ T("strong", { children: e }), /* @__PURE__ */ T("span", { children: t })]
+		...i,
+		className: ["family-date-tile", r].filter(Boolean).join(" "),
+		children: [
+			n && /* @__PURE__ */ T("span", { children: n }),
+			/* @__PURE__ */ T("strong", { children: e }),
+			/* @__PURE__ */ T("span", { children: t })
+		]
 	});
 }
 // src/components/FamilyFilterTile.tsx
