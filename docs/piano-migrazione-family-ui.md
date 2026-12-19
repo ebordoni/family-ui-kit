@@ -9,7 +9,7 @@ Aggiornato il 19 dicembre 2026. Il piano è incrementale: ogni schermata passa a
 | Repository e architettura del kit | Completata, evoluzione continua | Repository GitHub, componenti separati, tema Mantine, Storybook e test. |
 | Porting iniziale dei componenti di Turni | Avanzato | Componenti condivisi, picker, dialoghi e varianti di compatibilità; proseguire con le lacune emerse dalle app. |
 | Refactoring Turni | Implementazione completata e CI verificata | Controlli di prodotto, badge e paginazione migrati; audit, test e mockup locale verificati. |
-| Migrazione delle altre app | Da avviare | Censire vincoli e dipendenze per ogni app e scegliere la prima schermata pilota. |
+| Migrazione delle altre app | In corso | DREAME_CONTROLLER migrata e verificata in simulazione; restano le altre app del workspace. |
 | Pubblicazione su npm | Successiva alla stabilizzazione | Definire versionamento, distribuzione, release e compatibilità; nel frattempo Turni usa un commit Git fissato. |
 
 ## Turni: attività e verifiche
@@ -27,6 +27,14 @@ Aggiornato il 19 dicembre 2026. Il piano è incrementale: ogni schermata passa a
 
 - [x] Verificare la pipeline GitHub del commit Turni f7df23a: esito positivo.
 - [ ] Rendere riutilizzabili e automatici in repository i confronti visuali oggi eseguiti con script temporanei; integrare le verifiche di accessibilità e dispositivi reali più rilevanti.
+
+## DREAME_CONTROLLER
+
+- [x] Verificare stack e compatibilità: React 19, aggiornamento da Mantine 8 a 9 e revisione Git fissata di Family UI.
+- [x] Migrare schermata robot, mappa, selezione stanze, controlli, predefiniti e messaggi al tema e ai componenti condivisi.
+- [x] Correggere la selezione delle stanze e aggiungere test frontend per il comando e il blocco delle impostazioni incompatibili.
+- [x] Verificare build e test, immagine Docker e Ingress simulato, oltre a visualizzazione e flussi con dati fittizi su mobile e desktop.
+- [ ] Verificare la nuova pipeline GitHub e, separatamente, l'add-on su Home Assistant: i comandi e le notifiche al robot reale non sono stati esercitati.
 
 ## App successive
 
