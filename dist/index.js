@@ -102,13 +102,21 @@ function se({ className: e, ...t }) {
 	});
 }
 // src/components/FamilyDialog.tsx
-function ce({ closeLabel: e, fullScreen: t, classNames: n, closeButtonProps: r, ...i }) {
-	let a = ne("(max-width: 720px)", !1, { getInitialValueInEffect: !1 });
-	return /* @__PURE__ */ T(u, {
-		...i,
-		fullScreen: t ?? a,
-		classNames: (e, t, r) => {
-			let i = typeof n == "function" ? n(e, t, r) : n;
+function ce({ closeLabel: e, presentation: t = "detail", fullScreen: n, classNames: r, closeButtonProps: i, ...a }) {
+	let o = ne("(max-width: 720px)", !1, { getInitialValueInEffect: !1 });
+	return t === "standard" ? /* @__PURE__ */ T(u, {
+		...a,
+		fullScreen: n,
+		classNames: r,
+		closeButtonProps: {
+			...i,
+			"aria-label": e
+		}
+	}) : /* @__PURE__ */ T(u, {
+		...a,
+		fullScreen: n ?? o,
+		classNames: (e, t, n) => {
+			let i = typeof r == "function" ? r(e, t, n) : r;
 			return {
 				...i,
 				content: ["family-dialog-content", i?.content].filter(Boolean).join(" "),
@@ -118,7 +126,7 @@ function ce({ closeLabel: e, fullScreen: t, classNames: n, closeButtonProps: r, 
 			};
 		},
 		closeButtonProps: {
-			...r,
+			...i,
 			"aria-label": e
 		}
 	});
@@ -174,10 +182,10 @@ function L({ title: e, icon: t, children: n, className: r, ...i }) {
 	});
 }
 // src/components/FamilyAlert.tsx
-function R({ className: e, ...n }) {
+function R({ className: e, overflowVisible: n = !0, ...r }) {
 	return /* @__PURE__ */ T(t, {
-		...n,
-		className: ["family-alert", e].filter(Boolean).join(" ")
+		...r,
+		className: [n && "family-alert", e].filter(Boolean).join(" ")
 	});
 }
 // src/components/FamilyState.tsx

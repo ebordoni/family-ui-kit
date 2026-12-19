@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { createRef } from 'react'
-import { FamilyButton, FamilyCard, FamilyDialog } from './index'
+import { FamilyAlert, FamilyButton, FamilyCard, FamilyDialog } from './index'
 import { FamilyProvider } from './theme'
 
 const renderUI = (element: React.ReactNode) => render(<FamilyProvider env="test">{element}</FamilyProvider>)
@@ -36,6 +36,17 @@ describe('FamilyCard', () => {
 })
 
 describe('FamilyDialog', () => {
+  it('mantiene compatto il dialogo standard su mobile e conserva la chiusura accessibile', () => {
+    const original = window.matchMedia
+    window.matchMedia = (query) => ({ matches: true, media: query, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return false } })
+    try {
+      const close = vi.fn()
+      renderUI(<FamilyDialog presentation="standard" opened onClose={close} title="Conferma" closeLabel="Chiudi finestra">Test</FamilyDialog>)
+      expect(screen.getByRole('dialog')).not.toHaveAttribute('data-full-screen')
+      fireEvent.click(screen.getByRole('button', { name: 'Chiudi finestra' }))
+      expect(close).toHaveBeenCalledOnce()
+    } finally { window.matchMedia = original }
+  })
   it('rende titolo e chiusura accessibili e richiama onClose', () => {
     const close = vi.fn()
     renderUI(<FamilyDialog opened onClose={close} title="Dettagli" closeLabel="Chiudi dettagli">Contenuto</FamilyDialog>)
@@ -56,5 +67,13 @@ describe('FamilyDialog', () => {
       rerender(<FamilyProvider env="test"><FamilyDialog opened onClose={() => {}} title="Mobile" closeLabel="Chiudi" fullScreen={false}>Test</FamilyDialog></FamilyProvider>)
       expect(screen.getByRole('dialog')).not.toHaveAttribute('data-full-screen')
     } finally { window.matchMedia = original }
+  })
+})
+
+describe('FamilyAlert', () => {
+  it('consente di mantenere il ritaglio Mantine', () => {
+    renderUI(<><FamilyAlert role="alert">Visibile</FamilyAlert><FamilyAlert role="status" overflowVisible={false}>Compatto</FamilyAlert></>)
+    expect(screen.getByRole('alert')).toHaveClass('family-alert')
+    expect(screen.getByRole('status')).not.toHaveClass('family-alert')
   })
 })

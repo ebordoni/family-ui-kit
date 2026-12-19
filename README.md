@@ -43,6 +43,8 @@ function App() {
 
 L'app controlla lo stato di `FamilyDialog` tramite `opened` e `onClose` e fornisce un'etichetta accessibile con `closeLabel`. Il dialogo è a schermo intero fino a 720 px; `fullScreen` può essere passato esplicitamente per sovrascrivere il comportamento. La UI dell'app decide testi e traduzioni.
 
+Per un dialogo compatto con layout Mantine anche su mobile, usare `presentation="standard"`; `fullScreen` rimane comunque configurabile. `FamilyAlert` lascia visibili i contenuti per evitare il taglio di pulsanti e ombre: `overflowVisible={false}` conserva il comportamento Mantine quando la schermata lo richiede.
+
 Gli stili di Mantine devono essere importati prima di quelli del kit; il font viene distribuito come dipendenza. Il provider non imposta un colore di sfondo sul `body`: l'app può usare `var(--family-paper)`.
 
 ## Componenti
