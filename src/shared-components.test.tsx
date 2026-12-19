@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { FamilyActionIcon, FamilyBottomNavigation, FamilyCheckbox, FamilyDateTile, FamilyEmptyState, FamilyFilterChip, FamilyFilterTile, FamilyHeader, FamilyInitials, FamilyMonthCalendar, FamilyMonthNav, FamilySelect, FamilyState, FamilyStatusBadge, FamilySwitch, FamilyTextInput, FamilyThemeControl, FamilyThemeSwitch } from './index'
+import { FamilyActionIcon, FamilyBottomNavigation, FamilyCheckbox, FamilyDateTile, FamilyEmptyState, FamilyFilterChip, FamilyFilterTile, FamilyHeader, FamilyInitials, FamilyMonthCalendar, FamilyMonthNav, FamilyPagination, FamilySelect, FamilyState, FamilyStatusBadge, FamilySwitch, FamilyTextInput, FamilyThemeControl, FamilyThemeSwitch } from './index'
 import { FamilyProvider } from './theme'
 
 const renderUI = (element: React.ReactNode) => render(<FamilyProvider env="test">{element}</FamilyProvider>)
@@ -67,6 +67,14 @@ describe('Componenti condivisi', () => {
     expect(mantine.closest('.family-field')).toBeNull()
     fireEvent.click(mantine)
     expect(mantine).toBeChecked()
+  })
+  it('conserva gli stili applicativi a badge e paginazione quando richiesto', () => {
+    renderUI(<><FamilyStatusBadge familyStyle={false} data-tone="enrolled">Iscritto</FamilyStatusBadge><FamilyPagination familyActiveBorder={false} total={2} /></>)
+    const badge = screen.getByText('Iscritto').closest('.mantine-Badge-root')
+    expect(badge).not.toBeNull()
+    expect(badge).toHaveAttribute('data-tone', 'enrolled')
+    expect(badge).not.toHaveClass('family-status-badge')
+    expect(screen.getByRole('button', { name: '1' }).closest('.family-pagination')).toBeNull()
   })
   it('permette di cambiare il tema da pulsante e interruttore', () => {
     renderUI(<><FamilyThemeControl darkLabel="Attiva scuro" lightLabel="Attiva chiaro" darkIcon="D" lightIcon="L" /><FamilyThemeSwitch label="Tema scuro" /></>)

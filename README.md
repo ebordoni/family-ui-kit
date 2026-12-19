@@ -63,6 +63,8 @@ Ogni componente React è in un file dedicato in `src/components/` ed è esportat
 
 `FamilyCheckbox` usa normalmente il bordo Family; `familyBorder={false}` mantiene il bordo Mantine per le schermate migrate che lo richiedono.
 
+Per conservare stili specifici già presenti in un'app, `FamilyStatusBadge` accetta `familyStyle={false}` e `FamilyPagination` accetta `familyActiveBorder={false}`; le impostazioni predefinite mantengono lo stile Family.
+
 `FamilyMonthCalendar` riceve il mese ISO (`YYYY-MM`), i nomi dei giorni a partire da lunedì, i dati e i callback dall'app; non conosce turni o prenotazioni. Il chiamante imposta data odierna, data selezionata, nomi accessibili, eventuali giorni disabilitati e significato dei colori. `FamilyMonthNav` riceve etichetta, callback e disabilitazione: è l'app a calcolare il mese successivo o precedente. Per l'uso effettivo restano da verificare i comportamenti specifici del calendario Turni.
 
 Vedi [architettura](docs/architecture.md) per responsabilità, limiti e prossimi passi.

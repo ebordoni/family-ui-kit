@@ -139,11 +139,14 @@ function P({ className: t, ...n }) {
 	});
 }
 // src/components/FamilyStatusBadge.tsx
-function F({ tone: e = "neutral", className: t, ...r }) {
-	return /* @__PURE__ */ T(n, {
-		...r,
+function F({ tone: e = "neutral", familyStyle: t = !0, className: r, ...i }) {
+	return t ? /* @__PURE__ */ T(n, {
+		...i,
 		"data-tone": e,
-		className: ["family-status-badge", t].filter(Boolean).join(" ")
+		className: ["family-status-badge", r].filter(Boolean).join(" ")
+	}) : /* @__PURE__ */ T(n, {
+		...i,
+		className: r
 	});
 }
 // src/components/FamilyInitials.tsx
@@ -422,10 +425,10 @@ function ot({ className: e, ...t }) {
 	});
 }
 // src/components/FamilyPagination.tsx
-function st({ className: e, ...t }) {
+function st({ className: e, familyActiveBorder: t = !0, ...n }) {
 	return /* @__PURE__ */ T(p, {
-		...t,
-		className: ["family-pagination", e].filter(Boolean).join(" ")
+		...n,
+		className: [t && "family-pagination", e].filter(Boolean).join(" ")
 	});
 }
 // src/components/FamilyProgress.tsx
