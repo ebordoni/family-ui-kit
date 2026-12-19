@@ -34,7 +34,8 @@ Aggiornato il 19 dicembre 2026. Il piano è incrementale: ogni schermata passa a
 - [x] Migrare schermata robot, mappa, selezione stanze, controlli, predefiniti e messaggi al tema e ai componenti condivisi.
 - [x] Correggere la selezione delle stanze e aggiungere test frontend per il comando e il blocco delle impostazioni incompatibili.
 - [x] Verificare build e test, immagine Docker e Ingress simulato, oltre a visualizzazione e flussi con dati fittizi su mobile e desktop.
-- [ ] Verificare la nuova pipeline GitHub e, separatamente, l'add-on su Home Assistant: i comandi al robot reale non sono stati esercitati.
+- [x] Verificare la nuova pipeline GitHub: build, test e build Docker riusciti sul commit a318378.
+- [ ] Verificare l'add-on su Home Assistant: i comandi al robot reale non sono stati esercitati.
 
 ## App successive
 
