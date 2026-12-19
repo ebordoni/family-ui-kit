@@ -59,6 +59,15 @@ describe('Componenti condivisi', () => {
     fireEvent.click(screen.getByRole('switch', { name: 'Attivo' }))
     expect(screen.getByRole('switch', { name: 'Attivo' })).toBeChecked()
   })
+  it('permette di mantenere il bordo Mantine durante una migrazione', () => {
+    renderUI(<><FamilyCheckbox label="Family" /><FamilyCheckbox label="Mantine" familyBorder={false} /></>)
+    const family = screen.getByRole('checkbox', { name: 'Family' })
+    const mantine = screen.getByRole('checkbox', { name: 'Mantine' })
+    expect(family.closest('.family-field')).not.toBeNull()
+    expect(mantine.closest('.family-field')).toBeNull()
+    fireEvent.click(mantine)
+    expect(mantine).toBeChecked()
+  })
   it('permette di cambiare il tema da pulsante e interruttore', () => {
     renderUI(<><FamilyThemeControl darkLabel="Attiva scuro" lightLabel="Attiva chiaro" darkIcon="D" lightIcon="L" /><FamilyThemeSwitch label="Tema scuro" /></>)
     fireEvent.click(screen.getByRole('button', { name: 'Attiva scuro' }))

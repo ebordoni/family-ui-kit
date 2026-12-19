@@ -14,7 +14,7 @@ Libreria React basata su Mantine, ispirata all'interfaccia di Turni Circolo NOI.
 npm ci
 npm run check
 npm test
-npm run build
+npx vite build && npx tsc -p tsconfig.build.json && node scripts/copy-css.mjs
 npm run storybook
 ```
 
@@ -58,6 +58,8 @@ Ogni componente React è in un file dedicato in `src/components/` ed è esportat
 | Tema | `FamilyThemeControl`, `FamilyThemeSwitch` |
 
 `FamilyMenu` e `FamilyTabs` mantengono le API composte di Mantine, con gli stili applicati dal provider. `FamilyActionIcon` richiede un nome accessibile (`aria-label`). I messaggi di `FamilyState`, le etichette dei controlli tema, le icone e i testi delle intestazioni sono forniti dall'app.
+
+`FamilyCheckbox` usa normalmente il bordo Family; `familyBorder={false}` mantiene il bordo Mantine per le schermate migrate che lo richiedono.
 
 `FamilyMonthCalendar` riceve il mese ISO (`YYYY-MM`), i nomi dei giorni a partire da lunedì, i dati e i callback dall'app; non conosce turni o prenotazioni. Il chiamante imposta data odierna, data selezionata, nomi accessibili, eventuali giorni disabilitati e significato dei colori. `FamilyMonthNav` riceve etichetta, callback e disabilitazione: è l'app a calcolare il mese successivo o precedente. Per l'uso effettivo restano da verificare i comportamenti specifici del calendario Turni.
 

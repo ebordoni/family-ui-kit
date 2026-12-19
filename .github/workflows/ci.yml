@@ -12,5 +12,5 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
-      - run: npm run build
+      - run: npx vite build && npx tsc -p tsconfig.build.json && node scripts/copy-css.mjs
       - run: npm run build-storybook

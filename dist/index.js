@@ -400,10 +400,10 @@ function it({ className: e, ...t }) {
 	});
 }
 // src/components/FamilyCheckbox.tsx
-function at({ className: e, ...t }) {
+function at({ className: e, familyBorder: t = !0, ...n }) {
 	return /* @__PURE__ */ T(i, {
-		...t,
-		className: ["family-field", e].filter(Boolean).join(" ")
+		...n,
+		className: [t && "family-field", e].filter(Boolean).join(" ")
 	});
 }
 // src/components/FamilySwitch.tsx
