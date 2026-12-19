@@ -1,11 +1,21 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+import { createRef } from 'react'
 import { FamilyButton, FamilyCard, FamilyDialog } from './index'
 import { FamilyProvider } from './theme'
 
 const renderUI = (element: React.ReactNode) => render(<FamilyProvider env="test">{element}</FamilyProvider>)
 
 describe('FamilyButton', () => {
+  it('espone il riferimento al pulsante o al link per gestire il focus', () => {
+    const buttonRef = createRef<HTMLButtonElement>()
+    const linkRef = createRef<HTMLAnchorElement>()
+    renderUI(<><FamilyButton ref={buttonRef}>Indietro</FamilyButton><FamilyButton component="a" href="/" ref={linkRef}>Home</FamilyButton></>)
+    buttonRef.current?.focus()
+    expect(screen.getByRole('button', { name: 'Indietro' })).toHaveFocus()
+    linkRef.current?.focus()
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveFocus()
+  })
   it('propaga il click e rispetta lo stato disabilitato', () => {
     const click = vi.fn()
     const { rerender } = renderUI(<FamilyButton onClick={click}>Salva</FamilyButton>)

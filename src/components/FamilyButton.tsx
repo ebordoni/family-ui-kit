@@ -1,9 +1,9 @@
 import { Button, type ButtonProps } from '@mantine/core'
-import type { ComponentPropsWithoutRef } from 'react'
+import type { ComponentPropsWithRef } from 'react'
 
 export type FamilyButtonProps = ButtonProps & (
-  | (ComponentPropsWithoutRef<'button'> & { component?: 'button' })
-  | (ComponentPropsWithoutRef<'a'> & { component: 'a' })
+  | (ComponentPropsWithRef<'button'> & { component?: 'button' })
+  | (ComponentPropsWithRef<'a'> & { component: 'a' })
 )
 export function FamilyButton(props: FamilyButtonProps) {
   const className = ['family-button', props.className].filter(Boolean).join(' ')
