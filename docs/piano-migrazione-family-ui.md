@@ -8,7 +8,7 @@ Aggiornato il 19 dicembre 2026. Il piano è incrementale: ogni schermata passa a
 | --- | --- | --- |
 | Repository e architettura del kit | Completata, evoluzione continua | Repository GitHub, componenti separati, tema Mantine, Storybook e test. |
 | Porting iniziale dei componenti di Turni | Avanzato | Componenti condivisi, picker, dialoghi e varianti di compatibilità; proseguire con le lacune emerse dalle app. |
-| Refactoring Turni | Implementazione completata; verifica CI da confermare | Controlli di prodotto, badge e paginazione migrati; audit, test e mockup locale verificati. |
+| Refactoring Turni | Implementazione completata e CI verificata | Controlli di prodotto, badge e paginazione migrati; audit, test e mockup locale verificati. |
 | Migrazione delle altre app | Da avviare | Censire vincoli e dipendenze per ogni app e scegliere la prima schermata pilota. |
 | Pubblicazione su npm | Successiva alla stabilizzazione | Definire versionamento, distribuzione, release e compatibilità; nel frattempo Turni usa un commit Git fissato. |
 
@@ -25,7 +25,7 @@ Aggiornato il 19 dicembre 2026. Il piano è incrementale: ogni schermata passa a
 - [x] Ripristinare la configurazione precedente del proxy di confronto e chiudere i processi dimostrativi avviati per le verifiche.
 - [x] Documentare i limiti: i confronti coprono gli stati esercitati, non tutti i dispositivi o gli errori; le notifiche push sono state simulate.
 
-- [ ] Verificare la pipeline GitHub dell'ultimo commit: la lettura delle Actions del repository non era disponibile durante il controllo locale.
+- [x] Verificare la pipeline GitHub del commit Turni f7df23a: esito positivo.
 - [ ] Rendere riutilizzabili e automatici in repository i confronti visuali oggi eseguiti con script temporanei; integrare le verifiche di accessibilità e dispositivi reali più rilevanti.
 
 ## App successive
